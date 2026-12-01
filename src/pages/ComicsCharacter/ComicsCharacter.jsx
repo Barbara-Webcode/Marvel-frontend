@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 import IsLoading from "../../components/IsLoding/IsLoading";
+import { API_URL } from "../../Config/config";
 
 const ComicsCharacter = () => {
   const [data, setData] = useState(null);
@@ -12,9 +13,7 @@ const ComicsCharacter = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:3000/comics/${characterId}`,
-        );
+        const response = await axios.get(`${API_URL}/comics/${characterId}`);
 
         setData(response.data);
         console.log(response.data);

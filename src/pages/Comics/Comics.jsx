@@ -7,6 +7,7 @@ import { IoSearchSharp } from "react-icons/io5";
 import Pagination from "../../components/Pagination/Pagination";
 import Modal from "../../components/Modal/Modal";
 import FavorieButton from "../../components/FavorieButton/FavorieButton";
+import { API_URL } from "../../Config/config";
 
 const limit = 49;
 
@@ -22,7 +23,7 @@ const Comics = ({ favorites, addFavorite }) => {
       try {
         const skip = (page - 1) * limit;
         const response = await axios.get(
-          `http://localhost:3000/comics?title=${encodeURIComponent(title)}&skip=${skip}&limit=${limit}`,
+          `${API_URL}/comics?title=${encodeURIComponent(title)}&skip=${skip}&limit=${limit}`,
         );
         setData(response.data);
         // console.log("Comics: ", response.data);
