@@ -1,0 +1,21 @@
+.heart {
+  position: absolute;
+  top: 1px;
+  right: -18px;
+  z-index: 2;
+  display: flex;
+  font-size: 18px;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.heart:hover {
+  transform: scale(1.2);
+}
+
+.heart.active {
+  color: var(--color-red);
+}

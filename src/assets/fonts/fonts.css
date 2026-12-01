@@ -1,0 +1,36 @@
+/* ----------------------------------------------------------------------------------
+                                     Fonts                                     
+   ---------------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Pacifico";
+  src: url("./Pacifico/Pacifico-Regular.ttf");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("./Fredoka/Fredoka-VariableFont_wdth\,wght.ttf");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lilita";
+  src: url("./Lilita_One/LilitaOne-Regular.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Chewy";
+  src: url("./Chewy/Chewy-Regular.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: "MouseMemoir";
+  src: url("./Mouse_Memoirs/MouseMemoirs-Regular.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Knewave";
+  src: url("./Knewave/Knewave-Regular.ttf");
+  font-display: swap;
+}
