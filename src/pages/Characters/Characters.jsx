@@ -39,7 +39,7 @@ const Characters = ({ intro, setIntro, favorites, addFavorite }) => {
       try {
         const skip = (page - 1) * limit;
         const response = await axios.get(
-          `${API_URL}/characters?name=${encodeURIComponent(name)}&skip=${skip}&limit=${limit}`,
+          `${API_URL}/characters?name=${name}&skip=${skip}&limit=${limit}`,
           // gère les espaces
         );
 
