@@ -28,7 +28,7 @@ const Header = ({ intro }) => {
         </div>
         <div className="header-bottom">
           <ul>
-            <Link to="/">
+            <Link to="/characters">
               <li>Personnages</li>
             </Link>
             <Link to="/comics">

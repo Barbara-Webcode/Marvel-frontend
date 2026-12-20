@@ -8,6 +8,7 @@ import Comics from "./pages/Comics/Comics";
 import Characters from "./pages/Characters/Characters";
 import Favoris from "./pages/Favoris/Favoris";
 import Cookies from "js-cookie";
+import HomePage from "./pages/HomePage/HomePage";
 
 // import Footer from "./components/Footer/Footer";
 
@@ -38,13 +39,12 @@ const App = () => {
         <Routes>
           <Route
             path="/"
+            element={<HomePage intro={intro} setIntro={setIntro} />}
+          />
+          <Route
+            path="/characters"
             element={
-              <Characters
-                intro={intro}
-                setIntro={setIntro}
-                favorites={favorites}
-                addFavorite={addFavorite}
-              />
+              <Characters favorites={favorites} addFavorite={addFavorite} />
             }
           />
 

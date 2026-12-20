@@ -1,7 +1,7 @@
 import "./characters.css";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import SequenceAccueil from "../../components/SequenceAccueil/SequenceAccueil";
+
 import axios from "axios";
 import IsLoading from "../../components/IsLoding/IsLoading";
 import Hero from "../../components/Hero/Hero";
@@ -13,26 +13,12 @@ import { API_URL } from "../../Config/config";
 
 const limit = 12;
 
-const Characters = ({ intro, setIntro, favorites, addFavorite }) => {
-  const [step, setStep] = useState(0);
+const Characters = ({ favorites, addFavorite }) => {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [name, setName] = useState("");
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState(null);
-
-  useEffect(() => {
-    if (intro && step < 1) {
-      const timer = setTimeout(() => {
-        setStep((prev) => {
-          return prev + 1;
-        });
-      }, 3000);
-      return () => clearTimeout(timer);
-    } else {
-      setIntro(false);
-    }
-  }, [step, intro, setIntro]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -60,9 +46,7 @@ const Characters = ({ intro, setIntro, favorites, addFavorite }) => {
   if (isLoading) {
     return <IsLoading />;
   }
-  if (intro && step === 0) {
-    return <SequenceAccueil />;
-  }
+
   const totalPages = Math.ceil(data.count / limit);
 
   return (
