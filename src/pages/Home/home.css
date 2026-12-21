@@ -1,0 +1,96 @@
+.home {
+  display: flex;
+  height: calc(100vh - 172px);
+  position: relative; /* repère pour le canvas */
+  overflow: hidden; /* la fumée ne déborde pas */
+}
+.home-left {
+  width: 50%;
+  position: relative; /* repère pour les calques 
+  overflow: hidden; /* la fumée ne déborde pas */
+  /* Valeurs de départ des variables, modifiées ensuite par le JS */
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --reveal-opacity: 0;
+}
+/* La fumée couvre toute la page */
+.home .smoke-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* la souris "traverse" le canvas : le bouton reste cliquable */
+  z-index: 2;
+}
+.home-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Calque 1 : image assombrie */
+.home-img-shadow {
+  filter: brightness(0.15) grayscale(0.6);
+}
+/* Calque 2 : image éclairée, posée exactement par-dessus */
+.home-img-reveal {
+  position: absolute;
+  inset: 0; /* top, right, bottom et left à 0 */
+  opacity: var(--reveal-opacity);
+  transition: opacity 0.4s ease; /* allumage et extinction en douceur */
+  /* Le masque : un cercle centré sur la souris.
+     Noir = visible, transparent = caché. */
+  -webkit-mask-image: radial-gradient(
+    circle 160px at var(--mouse-x) var(--mouse-y),
+    #000 40%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 160px at var(--mouse-x) var(--mouse-y),
+    #000 40%,
+    transparent 100%
+  );
+}
+/* Calque 3 : la fumée, au-dessus des images */
+.home-left .smoke-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* laisse passer la souris vers la zone */
+  z-index: 2;
+}
+
+/* Le texte passe au-dessus de la fumée pour rester bien lisible */
+.home-right {
+  width: 50%;
+  position: relative;
+  z-index: 3;
+}
+
+.home-right-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 120px;
+  height: 100%;
+}
+.home-right-container h1 {
+  font-size: 47px;
+  margin-bottom: 40px;
+  color: var(--color-light-grey);
+}
+.home-right-container h2 {
+  font-size: 30px;
+  margin-bottom: 40px;
+}
+
+.home-right-container button {
+  height: 60px;
+  width: 150px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.home-right-container button:hover {
+  transform: scale(1.15);
+  box-shadow: 0 8px 25px 0 var(--color-red);
+  z-index: 1;
+}
