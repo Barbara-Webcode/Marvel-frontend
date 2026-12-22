@@ -7,7 +7,7 @@ import SmokeCanvas from "./SmokeCanvas";
 import { useNavigate } from "react-router-dom"; // en haut du fichier
 
 const Home = ({ intro, setIntro }) => {
-  const [step, setStep] = useState(5);
+  const [step, setStep] = useState(0);
   const navigate = useNavigate();
 
   // leftRef la lampe torche ne concerne que home-left.

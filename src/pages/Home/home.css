@@ -75,6 +75,8 @@
   font-size: 47px;
   margin-bottom: 40px;
   color: var(--color-light-grey);
+  padding: 10px;
+  border-left: var(--color-dark-grey) dashed 1px;
 }
 .home-right-container h2 {
   font-size: 30px;
