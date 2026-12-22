@@ -48,6 +48,14 @@
   justify-content: space-evenly;
   box-shadow: 0 0 5px 0 var(--color-white);
   position: relative;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.container-comics article:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px 0 var(--color-red);
+  z-index: 1;
 }
 .container-comics h2 {
   font-size: 12px;
